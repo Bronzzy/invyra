@@ -1,0 +1,13 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/invyra-core
+    username: admin
+    password: 123456
+  jpa:
+    properties:
+      hibernate:
+        # Ép Hibernate sử dụng múi giờ chuẩn mới để đồng bộ dữ liệu
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh
