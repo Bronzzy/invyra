@@ -1,0 +1,16 @@
+@RestController
+@RequestMapping("/items")
+public class ItemController {
+    
+    private final ItemService itemService;
+
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+
+    @PostMapping
+    public ResponseEntity<ItemEntity> createItem(@RequestBody ItemDto item) {
+
+        return ResponseEntity.ok(itemService.createItem(item));
+    }
+}

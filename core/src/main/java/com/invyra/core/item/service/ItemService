@@ -1,0 +1,6 @@
+public interface ItemService {
+    ItemEntity createItem(ItemDto item);
+    // ItemEntity getItemById(Long id);
+    // ItemEntity updateItem(Long id, ItemEntity item);
+    // void deleteItem(Long id);
+}

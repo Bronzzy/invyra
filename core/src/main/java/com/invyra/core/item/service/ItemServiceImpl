@@ -1,0 +1,35 @@
+public class ItemServiceImpl implements ItemService {
+    private final ItemRepository itemRepository;
+    private final ItemMapper itemMapper;
+
+    public ItemServiceImpl(ItemRepository itemRepository, ItemMapper itemMapper) {
+        this.itemRepository = itemRepository;
+        this.itemMapper = itemMapper;
+    }
+
+    @Override
+    public ItemEntity createItem(ItemDto item) {
+        ItemEntity itemEntity = itemMapper.toEntity(item);
+        return itemRepository.save(itemEntity);
+    }
+
+    // @Override
+    // public ItemEntity getItemById(Long id) {
+    //     return itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found"));
+    // }
+
+    // @Override
+    // public ItemEntity updateItem(Long id, ItemEntity item) {
+    //     ItemEntity existingItem = getItemById(id);
+    //     existingItem.setName(item.getName());
+    //     existingItem.setCode(item.getCode());
+    //     existingItem.setDescription(item.getDescription());
+    //     existingItem.setBasePrice(item.getBasePrice());
+    //     return itemRepository.save(existingItem);
+    // }
+
+    // @Override
+    // public void deleteItem(Long id) {
+    //     itemRepository.deleteById(id);
+    // }
+}
