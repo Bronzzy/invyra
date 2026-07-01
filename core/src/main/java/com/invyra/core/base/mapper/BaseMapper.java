@@ -1,3 +1,5 @@
+package com.invyra.core.base.mapper;
+
 import java.util.List;
 
 public interface BaseMapper<T, U> {

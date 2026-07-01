@@ -1,0 +1,28 @@
+server:
+  servlet:
+    context-path: /
+  port: 8080
+spring:
+  datasource:
+  # CONFIGURATION FOR POSTGRESQL
+    # url: jdbc:postgresql://localhost:5432/invyra-core
+    # username: admin
+    # password: 123456
+  # CONFIGURATION FOR H2
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true     
+      settings:
+        web-allow-others: true
+      path: /h2-console
+      
+    hibernate:
+      ddl-auto: update   # or create / create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh

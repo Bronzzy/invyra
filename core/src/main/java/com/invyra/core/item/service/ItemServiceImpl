@@ -9,27 +9,27 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public ItemEntity createItem(ItemDto item) {
-        ItemEntity itemEntity = itemMapper.toEntity(item);
-        return itemRepository.save(itemEntity);
+        return itemRepository.save(itemMapper.toEntity(item));
     }
 
-    // @Override
-    // public ItemEntity getItemById(Long id) {
-    //     return itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found"));
-    // }
+    @Override
+    public ItemEntity getItemById(Long id) {
+        return itemRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Item not found"));
+    }
 
-    // @Override
-    // public ItemEntity updateItem(Long id, ItemEntity item) {
-    //     ItemEntity existingItem = getItemById(id);
-    //     existingItem.setName(item.getName());
-    //     existingItem.setCode(item.getCode());
-    //     existingItem.setDescription(item.getDescription());
-    //     existingItem.setBasePrice(item.getBasePrice());
-    //     return itemRepository.save(existingItem);
-    // }
+    @Override
+    public ItemEntity updateItem(Long id, ItemDto item) {
+        ItemEntity existingItem = getItemById(id);
+        existingItem.setName(item.getName());
+        existingItem.setCode(item.getCode());
+        existingItem.setDescription(item.getDescription());
+        existingItem.setBasePrice(item.getBasePrice());
+        return itemRepository.save(existingItem);
+    }
 
-    // @Override
-    // public void deleteItem(Long id) {
-    //     itemRepository.deleteById(id);
-    // }
+    @Override
+    public void deleteItem(Long id) {
+        itemRepository.deleteById(id);
+    }
 }
